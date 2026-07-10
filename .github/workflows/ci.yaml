@@ -12,9 +12,19 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
+
+            - uses: pnpm/action-setup@v4
+              with:
+                version: 11.9.0
+
             - uses: actions/setup-node@v4
-            - uses: bahmutov/npm-install@v1
-            - run: npm run build-keycloak-theme
+              with:
+                node-version: 24   
+                cache: pnpm
+
+            - run: pnpm install --frozen-lockfile
+
+            - run: pnpm build-keycloak-theme
 
     check_if_version_upgraded:
         name: Check if version upgrade
@@ -39,9 +49,20 @@ jobs:
         if: needs.check_if_version_upgraded.outputs.is_upgraded_version == 'true'
         steps:
             - uses: actions/checkout@v4
+
+            - uses: pnpm/action-setup@v4
+              with:
+                version: 11.9.0
+
             - uses: actions/setup-node@v4
-            - uses: bahmutov/npm-install@v1
-            - run: npm run build-keycloak-theme
+              with:
+                node-version: 24
+                cache: pnpm
+
+            - run: pnpm install --frozen-lockfile
+
+            - run: pnpm build-keycloak-theme
+
             - uses: softprops/action-gh-release@v2
               with:
                   name: Release v${{ needs.check_if_version_upgraded.outputs.to_version }}
