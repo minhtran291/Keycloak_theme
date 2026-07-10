@@ -114,13 +114,14 @@ export default function Register(props: RegisterProps) {
                                             className="
                                                 w-full
                                                 rounded-lg
-                                                bg-blue-300
+                                                bg-blue-600
                                                 py-3
                                                 font-semibold
                                                 text-center
+                                                text-white
                                                 cursor-pointer
-                                                hover:bg-blue-700
-                                                disabled:opacity-50
+                                                enabled:hover:bg-blue-700
+                                                disabled:opacity-70
                                                 disabled:cursor-not-allowed
                                                 mb-2
                                                 mt-1"
