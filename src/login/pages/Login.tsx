@@ -13,6 +13,7 @@ import type { KcContext } from "../KcContext";
 import type { I18n } from "../i18n";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
 import Header from "../../components/header";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Login(props: PageProps<Extract<KcContext, { pageId: "login.ftl" }>, I18n>) {
     const { kcContext, i18n, doUseDefaultCss, Template, classes } = props;
@@ -98,7 +99,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
 
                 <main className="flex-1 flex items-center justify-center bg-gray-100">
                     <div id="kc-form-wrapper" className="w-full max-w-md bg-white rounded-2xl shadow-[0_0_25px_rgba(0,0,0,0.5)] p-8">
-                        <div className="text-center text-4xl font-bold mb-3">Login</div>
+                        <div className="text-center text-4xl font-bold mb-3">Login test</div>
 
                         {realm.password && (
                             <form
@@ -141,16 +142,16 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                                             autoComplete={enableWebAuthnConditionalUI ? "username webauthn" : "username"}
                                             aria-invalid={messagesPerField.existsError("username", "password")}
                                         />
-                                        {messagesPerField.existsError("username", "password") && (
+                                        {/* {messagesPerField.existsError("username", "password") && (
                                             <span
                                                 id="input-error"
-                                                className={kcClsx("kcInputErrorMessageClass")}
+                                                className="text-red-500"
                                                 aria-live="polite"
                                                 dangerouslySetInnerHTML={{
                                                     __html: kcSanitize(messagesPerField.getFirstError("username", "password"))
                                                 }}
                                             />
-                                        )}
+                                        )} */}
                                     </div>
                                 )}
 
@@ -182,12 +183,23 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                                     {usernameHidden && messagesPerField.existsError("username", "password") && (
                                         <span
                                             id="input-error"
-                                            className={kcClsx("kcInputErrorMessageClass")}
+                                            className="text-red-500"
                                             aria-live="polite"
                                             dangerouslySetInnerHTML={{
                                                 __html: kcSanitize(messagesPerField.getFirstError("username", "password"))
                                             }}
                                         />
+                                    )}
+
+                                    {messagesPerField.existsError("username", "password") && (
+                                        <span
+                                            id="input-error"
+                                            className="text-red-500"
+                                            aria-live="polite"
+                                            dangerouslySetInnerHTML={{
+                                                __html: kcSanitize(messagesPerField.getFirstError("username", "password"))
+                                            }}
+                                        >abc</span>
                                     )}
                                 </div>
 
@@ -233,7 +245,7 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
                                         text-white
                                         cursor-pointer
                                         hover:bg-blue-700
-                                        disabled:opacity-50"
+                                        disabled:opacity-70"
                                         name="login"
                                         id="kc-login"
                                         type="submit"
@@ -295,23 +307,37 @@ export default function Login(props: PageProps<Extract<KcContext, { pageId: "log
 }
 
 function PasswordWrapper(props: { kcClsx: KcClsx; i18n: I18n; passwordInputId: string; children: JSX.Element }) {
-    const { kcClsx, i18n, passwordInputId, children } = props;
+    // const { kcClsx, i18n, passwordInputId, children } = props;
+
+    const { i18n, passwordInputId, children } = props;
 
     const { msgStr } = i18n;
 
     const { isPasswordRevealed, toggleIsPasswordRevealed } = useIsPasswordRevealed({ passwordInputId });
 
     return (
-        <div className={kcClsx("kcInputGroup")}>
+        <div className="relative">
             {children}
             <button
                 type="button"
-                className={kcClsx("kcFormPasswordVisibilityButtonClass")}
+                className="
+                    absolute
+                    right-3
+                    top-1/2
+                    -translate-y-1/2
+                    text-gray-500
+                    hover:text-gray-700"
                 aria-label={msgStr(isPasswordRevealed ? "hidePassword" : "showPassword")}
                 aria-controls={passwordInputId}
                 onClick={toggleIsPasswordRevealed}
             >
-                <i className={kcClsx(isPasswordRevealed ? "kcFormPasswordVisibilityIconHide" : "kcFormPasswordVisibilityIconShow")} aria-hidden />
+                {/* <i className={kcClsx(isPasswordRevealed ? "kcFormPasswordVisibilityIconHide" : "kcFormPasswordVisibilityIconShow")} aria-hidden /> */}
+
+                {isPasswordRevealed ? (
+                    <EyeOff size={24} />
+                ) : (
+                    <Eye size={24} />
+                )}
             </button>
         </div>
     );

@@ -13,6 +13,7 @@ import type { UserProfileFormFieldsProps } from "keycloakify/login/UserProfileFo
 import type { Attribute } from "keycloakify/login/KcContext";
 import type { KcContext } from "./KcContext";
 import type { I18n } from "./i18n";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function UserProfileFormFields(props: UserProfileFormFieldsProps<KcContext, I18n>) {
     const { kcContext, i18n, kcClsx, onIsFormSubmittableValueChange, doMakeUserConfirmPassword, BeforeField, AfterField } = props;
@@ -65,7 +66,7 @@ export default function UserProfileFormFields(props: UserProfileFormFieldsProps<
                                 </label>
                                 {attribute.required && <span className="text-red-500"> *</span>}
                             </div>
-                            <div className={kcClsx("kcInputWrapperClass")}>
+                            <div className="mb-2">
                                 {attribute.annotations.inputHelperTextBefore !== undefined && (
                                     <div
                                         className={kcClsx("kcInputHelperTextBeforeClass")}
@@ -254,23 +255,37 @@ function InputFieldByType(props: InputFieldByTypeProps) {
 }
 
 function PasswordWrapper(props: { kcClsx: KcClsx; i18n: I18n; passwordInputId: string; children: JSX.Element }) {
-    const { kcClsx, i18n, passwordInputId, children } = props;
+    // const { kcClsx, i18n, passwordInputId, children } = props;
+
+    const { i18n, passwordInputId, children } = props;
 
     const { msgStr } = i18n;
 
     const { isPasswordRevealed, toggleIsPasswordRevealed } = useIsPasswordRevealed({ passwordInputId });
 
     return (
-        <div className={kcClsx("kcInputGroup")}>
+        <div className="relative">
             {children}
             <button
                 type="button"
-                className={kcClsx("kcFormPasswordVisibilityButtonClass")}
+                className="
+                    absolute
+                    right-3
+                    top-1/2
+                    -translate-y-1/2
+                    text-gray-500
+                    hover:text-gray-700"
                 aria-label={msgStr(isPasswordRevealed ? "hidePassword" : "showPassword")}
                 aria-controls={passwordInputId}
                 onClick={toggleIsPasswordRevealed}
             >
-                <i className={kcClsx(isPasswordRevealed ? "kcFormPasswordVisibilityIconHide" : "kcFormPasswordVisibilityIconShow")} aria-hidden />
+                {/* <i className={kcClsx(isPasswordRevealed ? "kcFormPasswordVisibilityIconHide" : "kcFormPasswordVisibilityIconShow")} aria-hidden /> */}
+
+                {isPasswordRevealed ? (
+                    <EyeOff size={24} />
+                ) : (
+                    <Eye size={24} />
+                )}
             </button>
         </div>
     );
@@ -280,6 +295,8 @@ function InputTag(props: InputFieldByTypeProps & { fieldIndex: number | undefine
     const { attribute, fieldIndex, kcClsx, dispatchFormAction, valueOrValues, i18n, displayableErrors } = props;
 
     const { advancedMsgStr } = i18n;
+
+    console.log(attribute);
 
     return (
         <>
@@ -315,8 +332,7 @@ function InputTag(props: InputFieldByTypeProps & { fieldIndex: number | undefine
                 outline-none
                 focus:border-blue-500
                 focus:ring-2
-                focus:ring-blue-200
-                mb-2"
+                focus:ring-blue-200"
 
                 aria-invalid={displayableErrors.find(error => error.fieldIndex === fieldIndex) !== undefined}
                 disabled={attribute.readOnly}
